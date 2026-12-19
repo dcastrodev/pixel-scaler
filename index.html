@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./src/css/fontAwesome.min.css" />
+    <link rel="stylesheet" href="./src/css/style.css" />
+    <link rel="stylesheet" href="./src/css/toggleBtn.css" />
+    <title>PixelScaler</title>
+  </head>
+  <body>
+    <div class="ampliador">
+      <div class="botaoContainer">
+        <input type="checkbox" id="marcado" />
+        <label class="botao" for="marcado">
+          <div class="toggle"></div>
+        </label>
+      </div>
+      <h2>Ampliador de Pixel</h2>
+      <ul>
+        <li>* Valor Final = valor + porcentagem de aumento do valor.</li>
+        <li>
+          * Dica: O zoom do navegador te ajuda a chegar numa proporção
+          agradável.
+        </li>
+        <li>* Ex: Zoom-in de 110%, representa 10% de aumento.</li>
+      </ul>
+
+      <div class="principal">
+        <div class="config">
+          <div>
+            <p>Valor em Px</p>
+            <input type="number" placeholder="px" class="text" />
+          </div>
+          <span id="icone">+</span>
+          <div>
+            <p id="textoPorcentagem">% de Aumento</p>
+            <input type="number"  min="0" placeholder=" %" id="porcento" />
+          </div>
+          <button id="btnTravar">
+            <i class="fa-solid fa-lock-open"></i>
+            <i class="fa-solid fa-lock"></i>
+            <span>Aberto</span>
+          </button>
+        </div>
+
+        <div class="resultado">
+          <p>Resultado: <span id="valor">0 px</span></p>
+        </div>
+      </div>
+      <p class="criacao">Porque?</p>
+      <div class="modalWrapper">
+        <div class="areaSair"></div>
+        <div class="modal">
+          <span>+</span>
+          <p>O pixelScale nasceu para dar controle manual sobre o redimensionamento de interfaces. Com ele, você calcula rapidamente o valor exato de ampliação ou redução de cada elemento com base em uma porcentagem definida.
+          Possui uma trava que impede alterações acidentais na taxa de escala, garantindo consistência durante os ajustes.</p>
+          <i class="fa-solid fa-circle-info"></i>
+        </div>
+      </div>
+    </div>
+
+    <script type="text/javascript" src="./src/js/index.js"></script>
+  </body>
+</html>

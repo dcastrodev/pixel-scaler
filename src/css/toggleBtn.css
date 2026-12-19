@@ -1,0 +1,125 @@
+html{
+  overflow: hidden;
+}
+
+:root{
+  --veloToggle: 0.7s;
+}
+
+.ampliador .botaoContainer{
+  position: absolute;
+  top: 25px;
+  right: 33px;
+  z-index: 20;
+}
+
+
+.botaoContainer{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.botaoContainer .botao{
+  position: relative;
+  cursor: pointer;
+  width: 132px;
+  height: 40px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  border-radius: 30px;
+  padding: 5px;
+  box-shadow: inset -1px 2px 6px -1px rgb(56, 52, 52,0.801);
+  background-color: #F03B4A;
+  background-color: #FF6347;
+  transition: var(--veloToggle);
+
+}
+
+.botao .toggle{
+  position: absolute;
+  z-index: 20;
+  height: 80%;
+  left: 5px;
+  aspect-ratio: 1/1;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background-color: #fff;
+  border: 2px solid white;
+  box-shadow: 1px 1px 7px 1px rgba(43, 42, 42, 0.801), inset 2px 3px 10px 0px #dfdede;
+    transition: var(--veloToggle);
+}
+
+#marcado{
+  display: none;
+}
+
+ #marcado:checked ~ .botao{
+     background-color: #40A0ED;
+     background-color: #0D9F9A;
+     background-color: #19a8a8;
+}
+
+#marcado:checked ~ .botao .toggle{
+  left: 71%;
+}
+
+
+
+.botao::before{
+  position: absolute;
+  content: 'Ampliar';
+  opacity: 0;
+  right: 40%;
+  z-index: 1;
+  font-size: 18px;
+  font-weight: 700;
+  font-family: sans-serif;
+  color: rgb(255, 255, 255);
+  text-shadow: 0px 0px 1px rgb(7, 3, 3);
+  transform: translate(50%);
+}
+
+.botao::after{
+  position: absolute;
+  content: 'Reduzir';
+  left: -10%;
+  margin-top: 1px;
+  opacity: 0;
+  z-index: 1;
+  font-size: 18px;
+  font-weight: 700;
+  font-family: sans-serif;
+  color: rgb(255, 255, 255);
+  text-shadow: 0px 0px 1px rgb(7, 3, 3);
+  transform: translate(50%);
+}
+
+#marcado:checked ~ ::before{
+  animation: 0.2s sumirTexto 0.1s forwards;
+}
+#marcado:checked ~ ::after{
+  animation: 0.3s aparecerTexto 0.2s forwards;
+}
+#marcado:not(:checked) ~ ::before{
+  animation: 0.3s aparecerTexto 0.2s forwards;
+}
+
+@keyframes sumirTexto{
+  to{
+    opacity: 0;
+  }
+}
+
+@keyframes aparecerTexto{
+  from{
+    opacity: 0;
+  }
+  to{
+    opacity: 1;
+  }
+}
+
+
+
