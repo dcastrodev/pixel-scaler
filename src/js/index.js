@@ -21,8 +21,8 @@ console.log(segundoInput.value)
 
 let atualizarCampo = () => valorFinal.innerText = Number((valor1 +(valor1 * valor2)).toFixed(3)) + " px"
 
-
 primeiroInput.addEventListener('change', function(event){
+    primeiroInput.value = primeiroInput.value < 0 ? "0" : primeiroInput.value
     valor1 = Number(primeiroInput.value)
     atualizarCampo()
 })
